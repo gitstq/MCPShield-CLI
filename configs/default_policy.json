@@ -1,0 +1,66 @@
+{
+  "name": "default",
+  "version": "1.0",
+  "description": "MCPShield默认安全策略配置",
+  "outbound": {
+    "enabled": true,
+    "blocked_ports": [22, 23, 25, 445, 3306, 5432, 6379, 27017],
+    "allowed_ports": [80, 443, 8080, 8443],
+    "blocked_schemes": ["ftp", "sftp", "telnet", "gopher", "file", "data", "jar", "dict", "ldap"],
+    "domain_whitelist": [],
+    "domain_blacklist": [],
+    "allow_private_ip": false,
+    "allow_loopback": false
+  },
+  "dlp": {
+    "enabled": true,
+    "detect_api_keys": true,
+    "detect_passwords": true,
+    "detect_tokens": true,
+    "detect_private_keys": true,
+    "detect_emails": true,
+    "detect_phones": true,
+    "detect_id_cards": true,
+    "detect_database_urls": true,
+    "custom_sensitive_words": [],
+    "excluded_patterns": []
+  },
+  "ssrf": {
+    "enabled": true,
+    "allow_private": false,
+    "allow_metadata": false,
+    "allow_loopback": false,
+    "block_dangerous_schemes": true,
+    "custom_blocked_hosts": [],
+    "custom_blocked_ranges": []
+  },
+  "prompt_injection": {
+    "enabled": true,
+    "check_direct_injection": true,
+    "check_chinese_injection": true,
+    "check_jailbreak": true,
+    "check_system_prompt_leak": true,
+    "check_encoding_bypass": true,
+    "custom_patterns": [],
+    "excluded_patterns": []
+  },
+  "monitor": {
+    "enabled": true,
+    "log_level": "INFO",
+    "log_file": "",
+    "max_history": 1000,
+    "alert_threshold": 5
+  },
+  "report": {
+    "default_format": "json",
+    "include_details": true,
+    "include_recommendations": true,
+    "output_dir": ""
+  },
+  "custom_rules": [],
+  "metadata": {
+    "created_at": "",
+    "updated_at": "",
+    "author": "MCPShield"
+  }
+}
